@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate, useParams, Link } from "react-router-dom";
 import { pacientesService } from "../services";
 import type { CreatePacienteDto, Paciente } from "../types";
@@ -21,6 +21,10 @@ export function PacienteForm() {
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
   const isEdit = !!id;
+
+  useEffect(() => {
+    carregarPaciente();
+  }, [id]);
 
   async function carregarPaciente() {
     if (!id) return;
@@ -64,6 +68,7 @@ export function PacienteForm() {
         await pacientesService.criar(form);
         setSuccess("Paciente cadastrado com sucesso!");
       }
+      setTimeout(() => navigate("/pacientes"), 800);
     } catch (err: any) {
       setError(err.response?.data?.message || "Erro ao salvar paciente");
     } finally {
@@ -105,7 +110,7 @@ export function PacienteForm() {
               value={form.cpf}
               onChange={(e) => handleChange(e, "cpf")}
               required
-              maxLength="14"
+              maxLength={14}
               placeholder="000.000.000-00"
             />
           </div>

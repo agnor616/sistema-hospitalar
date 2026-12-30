@@ -406,7 +406,7 @@ code {
 .form-group textarea:focus {
   outline: none;
   border-color: var(--accent);
-  ring: 2px solid var(--accent-bg);
+  box-shadow: 0 0 0 3px var(--accent-bg);
 }
 
 .form-row {

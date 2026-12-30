@@ -1,16 +1,13 @@
 import { useState, useEffect } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { Loading } from "../components/Loading";
-import { prescricoesService, pacientesService, doencasService } from "../services";
+import { prescricoesService } from "../services";
 import type { Prescricao } from "../types";
 
 export function Prescricoes() {
   const [prescricoes, setPrescricoes] = useState<Prescricao[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [searchParams] = useSearchParams();
-  const pacientePreselect = searchParams.get("paciente");
-  const navigate = useNavigate();
 
   useEffect(() => {
     carregarPrescricoes();
@@ -63,7 +60,7 @@ export function Prescricoes() {
           <tbody>
             {prescricoes.length === 0 ? (
               <tr>
-                <td colSpan="6">Nenhuma prescrição cadastrada.</td>
+                <td colSpan={6}>Nenhuma prescrição cadastrada.</td>
               </tr>
             ) : (
               prescricoes.map((p) => (
@@ -78,7 +75,6 @@ export function Prescricoes() {
                       : "—"}
                   </td>
                   <td className="actions">
-                    <Link to={`/prescricoes/${p.id}/editar`} className="btn btn-sm btn-outline">Editar</Link>
                     <button
                       className="btn btn-sm btn-danger"
                       onClick={(e) => {

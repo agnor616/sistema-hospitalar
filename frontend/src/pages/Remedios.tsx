@@ -60,7 +60,7 @@ export function Remedios() {
           <tbody>
             {remedios.length === 0 ? (
               <tr>
-                <td colSpan="6">Nenhum remédio cadastrado.</td>
+                <td colSpan={6}>Nenhum remédio cadastrado.</td>
               </tr>
             ) : (
               remedios.map((r) => (

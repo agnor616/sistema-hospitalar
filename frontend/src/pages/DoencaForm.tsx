@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate, useParams, Link } from "react-router-dom";
 import { doencasService } from "../services";
 import type { CreateDoencaDto } from "../types";
@@ -20,6 +20,10 @@ export function DoencaForm() {
   const [success, setSuccess] = useState<string | null>(null);
   const isEdit = !!id;
 
+  useEffect(() => {
+    carregarDoenca();
+  }, [id]);
+
   async function carregarDoenca() {
     if (!id) return;
     setLoading(true);
@@ -40,7 +44,7 @@ export function DoencaForm() {
   }
 
   function handleChange(
-    e: React.ChangeEvent<HTMLInputElement>,
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
     campo: keyof CreateDoencaDto
   ) {
     setForm({ ...form, [campo]: e.target.value });
@@ -60,6 +64,7 @@ export function DoencaForm() {
         await doencasService.criar(form);
         setSuccess("Doença cadastrada com sucesso!");
       }
+      setTimeout(() => navigate("/doencas"), 800);
     } catch (err: any) {
       setError(err.response?.data?.message || "Erro ao salvar doença");
     } finally {
@@ -88,7 +93,7 @@ export function DoencaForm() {
             value={form.codigo_cid}
             onChange={(e) => handleChange(e, "codigo_cid")}
             required
-            maxLength="10"
+            maxLength={10}
             placeholder="Ex: E11"
           />
         </div>

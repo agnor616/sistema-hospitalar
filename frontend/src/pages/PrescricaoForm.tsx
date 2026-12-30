@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useNavigate, useParams, Link } from "react-router-dom";
+import { useNavigate, useSearchParams, Link } from "react-router-dom";
 import { Loading } from "../components/Loading";
 import {
   prescricoesService,
@@ -17,14 +17,14 @@ import type {
 
 export function PrescricaoForm() {
   const navigate = useNavigate();
-  const { id } = useParams();
-  const [prescricao, setPrescricao] = useState<any>(null);
+  const [searchParams] = useSearchParams();
+  const pacienteParam = Number(searchParams.get("paciente")) || 0;
   const [pacientes, setPacientes] = useState<Paciente[]>([]);
   const [doencas, setDoencas] = useState<Doenca[]>([]);
   const [remedios, setRemedios] = useState<Remedio[]>([]);
 
   const [form, setForm] = useState<CreatePrescricaoDto>({
-    paciente_id: 0,
+    paciente_id: pacienteParam,
     doenca_id: 0,
     medico_responsavel: "",
     observacoes: "",
@@ -36,13 +36,11 @@ export function PrescricaoForm() {
   const [novoDosagem, setNovoDosagem] = useState("");
   const [novoDuracao, setNovoDuracao] = useState("");
   const [novoVia, setNovoVia] = useState("");
-  const [novoInstrucoes, setNovoInstrucoes] = useState("");
 
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
-  const isEdit = !!id;
 
   useEffect(() => {
     carregarDados();
@@ -59,27 +57,6 @@ export function PrescricaoForm() {
       setPacientes(pResp.data);
       setDoencas(dResp.data);
       setRemedios(rResp.data);
-
-      if (id) {
-        const pResp = await prescricoesService.buscar(Number(id));
-        setPrescricao(pResp.data);
-        setForm({
-          paciente_id: pResp.data.paciente_id,
-          doenca_id: pResp.data.doenca_id,
-          medico_responsavel: pResp.data.medico_responsavel || "",
-          observacoes: pResp.data.observacoes || "",
-          remedios: [],
-        });
-        setItemRemedios(
-          (pResp.data.remedios || []).map((r) => ({
-            remedio_id: r.remedio_id,
-            dosagem: r.dosagem,
-            duracao: r.duracao,
-            via_administracao: r.via_administracao,
-            instrucoes: r.instrucoes,
-          }))
-        );
-      }
     } catch (err: any) {
       setError(err.response?.data?.message || "Erro ao carregar dados");
     } finally {
@@ -99,14 +76,12 @@ export function PrescricaoForm() {
       dosagem: novoDosagem || undefined,
       duracao: novoDuracao || undefined,
       via_administracao: novoVia || undefined,
-      instrucoes: novoInstrucoes || undefined,
     };
     setItemRemedios([...itemRemedios, novoItem]);
     setNovoRemedioId(null);
     setNovoDosagem("");
     setNovoDuracao("");
     setNovoVia("");
-    setNovoInstrucoes("");
     setError(null);
   }
 
@@ -126,13 +101,8 @@ export function PrescricaoForm() {
     };
 
     try {
-      if (isEdit && prescricao) {
-        await prescricoesService.criar(dados);
-        setSuccess("Prescrição atualizada com sucesso!");
-      } else {
-        await prescricoesService.criar(dados);
-        setSuccess("Prescrição registrada com sucesso!");
-      }
+      await prescricoesService.criar(dados);
+      setSuccess("Prescrição registrada com sucesso!");
       setTimeout(() => navigate("/prescricoes"), 1500);
     } catch (err: any) {
       setError(err.response?.data?.message || "Erro ao salvar prescrição");
@@ -146,7 +116,7 @@ export function PrescricaoForm() {
   return (
     <div className="page">
       <div className="page-header">
-        <h1>{isEdit ? "Editar Prescrição" : "Nova Prescrição"}</h1>
+        <h1>Nova Prescrição</h1>
         <Link to="/prescricoes" className="btn btn-outline">Voltar</Link>
       </div>
 
@@ -225,7 +195,7 @@ export function PrescricaoForm() {
             <div className="form-group" style={{ flex: 2 }}>
               <label>Remédio</label>
               <select
-                value={novoRemedioId}
+                value={novoRemedioId ?? ""}
                 onChange={(e) =>
                   setNovoRemedioId(e.target.value ? Number(e.target.value) : null)
                 }

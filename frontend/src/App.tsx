@@ -29,7 +29,6 @@ function App() {
             <Route path="/remedios/:id/editar" element={<RemedioForm />} />
             <Route path="/prescricoes" element={<Prescricoes />} />
             <Route path="/prescricoes/novo" element={<PrescricaoForm />} />
-            <Route path="/prescricoes/:id/editar" element={<PrescricaoForm />} />
           </Routes>
         </main>
       </div>

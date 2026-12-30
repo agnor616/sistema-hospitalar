@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { pacientesService, doencasService, remediosService, prescricoesService } from "../services";
-import type { Paciente, Doenca, Remedio, Prescricao } from "../types";
+import type { Prescricao } from "../types";
+import { Loading } from "../components/Loading";
 
 export function Dashboard() {
   const [stats, setStats] = useState({

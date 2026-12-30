@@ -59,7 +59,7 @@ export function Doencas() {
           <tbody>
             {doencas.length === 0 ? (
               <tr>
-                <td colSpan="5">Nenhuma doença cadastrada.</td>
+                <td colSpan={5}>Nenhuma doença cadastrada.</td>
               </tr>
             ) : (
               doencas.map((d) => (
@@ -89,5 +89,3 @@ export function Doencas() {
     </div>
   );
 }
-
-import { Loading } from "../components/Loading";

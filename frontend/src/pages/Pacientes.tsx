@@ -1,18 +1,14 @@
 import { useState, useEffect } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import {
-  pacientesService,
-  doencasService,
-  prescricoesService,
-} from "../services";
+import { Link } from "react-router-dom";
+import { pacientesService } from "../services";
 import type { Paciente } from "../types";
+import { Loading } from "../components/Loading";
 
 export function Pacientes() {
   const [pacientes, setPacientes] = useState<Paciente[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [pacienteSelecionado, setPacienteSelecionado] = useState<Paciente | null>(null);
-  const navigate = useNavigate();
 
   useEffect(() => {
     carregarPacientes();
@@ -66,7 +62,7 @@ export function Pacientes() {
           <tbody>
             {pacientes.length === 0 ? (
               <tr>
-                <td colSpan="6">Nenhum paciente cadastrado.</td>
+                <td colSpan={6}>Nenhum paciente cadastrado.</td>
               </tr>
             ) : (
               pacientes.map((p) => (

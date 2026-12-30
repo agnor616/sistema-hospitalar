@@ -1,5 +1,6 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { Nav } from "./components/Nav";
+import { ErrorBoundary } from "./components/ErrorBoundary";
 import { Dashboard } from "./pages/Dashboard";
 import { Pacientes } from "./pages/Pacientes";
 import { PacienteForm } from "./pages/PacienteForm";
@@ -10,12 +11,14 @@ import { RemedioForm } from "./pages/RemedioForm";
 import { Prescricoes } from "./pages/Prescricoes";
 import { PrescricaoForm } from "./pages/PrescricaoForm";
 
-function App() {
+function AppRoutes() {
+  const location = useLocation();
+
   return (
-    <BrowserRouter>
-      <div className="app">
-        <Nav />
-        <main className="main-content">
+    <div className="app">
+      <Nav />
+      <main className="main-content">
+        <ErrorBoundary key={location.pathname}>
           <Routes>
             <Route path="/" element={<Dashboard />} />
             <Route path="/pacientes" element={<Pacientes />} />
@@ -30,8 +33,16 @@ function App() {
             <Route path="/prescricoes" element={<Prescricoes />} />
             <Route path="/prescricoes/novo" element={<PrescricaoForm />} />
           </Routes>
-        </main>
-      </div>
+        </ErrorBoundary>
+      </main>
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <AppRoutes />
     </BrowserRouter>
   );
 }

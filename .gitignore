@@ -1,0 +1,19 @@
+# Banco de dados
+hospital.db
+
+# Backend
+backend/node_modules/
+backend/dist/
+backend/*.log
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
